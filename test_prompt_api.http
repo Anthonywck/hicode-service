@@ -1,0 +1,118 @@
+### 测试Prompt API接口
+
+### 1. 获取所有prompt记录
+GET http://localhost:8000/api/prompts/
+
+### 2. 获取所有不同的type类型
+GET http://localhost:8000/api/prompts/types
+
+### 3. 获取prompt统计信息
+GET http://localhost:8000/api/prompts/statistics
+
+### 4. 根据ID获取prompt
+GET http://localhost:8000/api/prompts/1
+
+### 5. 根据type查询prompt内容和槽位（POST方式 - 匹配前端调用）
+POST http://localhost:8000/api/prompts/get_prompt_by_type
+Content-Type: application/json
+
+{
+    "type": "chat"
+}
+
+### 6. 根据type查询prompt内容和槽位（基础版本）
+GET http://localhost:8000/api/prompts/type/chat
+
+### 7. 根据type查询prompt内容和槽位（包含参数）
+GET http://localhost:8000/api/prompts/type/chat?include_slots=true
+
+### 8. 根据type和slot获取单个prompt
+GET http://localhost:8000/api/prompts/type/chat/single?slot=user_input
+
+### 9. 根据type查询prompt内容和槽位（格式化数据 - list格式）
+GET http://localhost:8000/api/prompts/type/chat/content?format_type=list
+
+### 10. 根据type查询prompt内容和槽位（格式化数据 - dict格式）
+GET http://localhost:8000/api/prompts/type/chat/content?format_type=dict
+
+### 11. 根据type查询prompt内容和槽位（格式化数据 - simple格式）
+GET http://localhost:8000/api/prompts/type/chat/content?format_type=simple
+
+### 12. 根据type和关键词搜索prompt
+GET http://localhost:8000/api/prompts/type/chat/search?keyword=AI助手
+
+### 13. 根据多个type搜索prompt
+POST http://localhost:8000/api/prompts/search
+Content-Type: application/json
+
+{
+    "types": ["chat", "translation"],
+    "keyword": "助手"
+}
+
+### 14. 创建新的prompt记录
+POST http://localhost:8000/api/prompts/
+Content-Type: application/json
+
+{
+    "type": "chat",
+    "prompt": "你是一个有用的AI助手，请帮助用户解决问题。",
+    "slot": "user_input"
+}
+
+### 15. 创建另一个prompt记录
+POST http://localhost:8000/api/prompts/
+Content-Type: application/json
+
+{
+    "type": "translation",
+    "prompt": "请将以下文本翻译成英文：{text}",
+    "slot": "text"
+}
+
+### 16. 创建第三个prompt记录
+POST http://localhost:8000/api/prompts/
+Content-Type: application/json
+
+{
+    "type": "chat",
+    "prompt": "请用友好的方式回答用户问题。",
+    "slot": "user_message"
+}
+
+### 17. 更新prompt记录
+PUT http://localhost:8000/api/prompts/1
+Content-Type: application/json
+
+{
+    "prompt": "你是一个智能AI助手，请用友好的方式帮助用户解决问题。",
+    "slot": "user_message"
+}
+
+### 18. 删除prompt记录
+DELETE http://localhost:8000/api/prompts/1
+
+### 19. 测试不同的type类型
+GET http://localhost:8000/api/prompts/type/translation/content
+
+### 20. 测试搜索功能
+GET http://localhost:8000/api/prompts/type/chat/search?keyword=友好
+
+### 21. 测试统计功能
+GET http://localhost:8000/api/prompts/statistics
+
+### 22. 测试前端调用的POST接口 - 翻译类型
+POST http://localhost:8000/api/prompts/get_prompt_by_type
+Content-Type: application/json
+
+{
+    "type": "translation"
+}
+
+### 23. 测试前端调用的POST接口 - 不存在的类型
+POST http://localhost:8000/api/prompts/get_prompt_by_type
+Content-Type: application/json
+
+{
+    "type": "nonexistent"
+} 
